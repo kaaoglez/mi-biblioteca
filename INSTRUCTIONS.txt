@@ -1,0 +1,84 @@
+# MI BIBLIOTECA - Personal Library Manager
+## Installation and Usage Guide
+
+### REQUIREMENTS
+- Windows 10 or later
+- Bun runtime (https://bun.sh) — alternatively Node.js 20+
+- Internet connection (required for AI identification)
+
+### QUICK INSTALLATION
+
+1. Extract the ZIP to a folder (e.g., C:\MiBiblioteca)
+
+2. Open a terminal (cmd or PowerShell) in that folder
+
+3. Install Bun if you don't have it:
+   - Open PowerShell as Administrator
+   - Run: powershell -c "irm bun.sh/install.ps1 | iex"
+
+4. Install dependencies:
+   ```
+   cd C:\MiBiblioteca
+   bun install
+   mkdir db
+   bun run db:push
+   ```
+
+5. Start the application:
+   ```
+   bun run dev
+   ```
+
+6. Open your browser at: http://localhost:3000
+
+### HOW TO USE
+
+#### Adding Books Manually
+1. Click "+ Add Book" (top right corner)
+2. Fill in the details (title, author, etc.)
+3. Click "Add Book" to save
+
+#### Scanning Folders (Recommended for Large Collections)
+1. Go to the "Scan" tab
+2. Enter the full path to your books folder (e.g., C:\Users\YourName\Books)
+3. Click "Scan" — the server will search through all subfolders
+4. When files are found, click "Analyze with AI"
+5. The AI will identify titles, authors, descriptions, and tags
+6. Review the results and select which books to import
+
+#### Supported File Formats
+- **Digital Books**: PDF, EPUB, MOBI, DJVU, AZW3, CBZ, CBR, FB2, DOC, DOCX, RTF, ODT, TXT, CHM
+- **Audiobooks**: MP3, M4A, M4B, OGG, AAC, FLAC, WMA, OPUS
+
+#### Topic Search
+1. Go to "Topic Search"
+2. Describe what you need (e.g., "car electricity", "Python programming")
+3. The AI will analyze your library's descriptions to find the most relevant books
+
+#### Language
+- Click the language button (ES/EN) in the top right corner to switch between Spanish and English
+
+### TROUBLESHOOTING
+
+**App won't start:**
+- Make sure Bun or Node.js is installed
+- Make sure port 3000 is not in use
+- Delete the "node_modules" folder and run "bun install" again
+
+**Scanner finds 0 books:**
+- Use the "Folder Path" method (most reliable)
+- Make sure the path is correct
+- Verify that files have known extensions (PDF, EPUB, MP3, etc.)
+
+**"Unable to open the database file" error:**
+- Run: mkdir db
+- Then: bun run db:push
+
+**AI identification doesn't work:**
+- You need an internet connection
+- Make sure z-ai-web-dev-sdk is installed: bun install
+
+### STOPPING THE APP
+
+Press Ctrl+C in the terminal window where the app is running,
+or simply close the terminal window.
